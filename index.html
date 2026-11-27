@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <title> Museo Interactivo - Manipulación de Imáganes </title>
+
+        <!-- Importamos la tipografía desde un archivo usando @font-face-->
+
+        <link rel="stylesheet" href="style.css">
+
+    </head>
+
+    <body class="Museo">
+
+        <!-- PANTALLA DE INTRODUCCIÓN -->
+
+        <section class="introduccion" id="intro" role="button" tabindex="0">
+
+            <div class="intro_imagen"></div>
+
+            <div class="intro_texto">
+                <h2 class="tipo"> Museo Interactivo </h2>
+                <h1 class="nombre"> Manipulación de Imágenes a tráves del tiempo </h1>
+                <h2 class="accion"> Haz 'click' para continuar </h2>
+            </div>
+        
+        </section>
+
+        <!-- PANTALLA PRINCIPAL: debajo de la introducción, es donde está todo lo del museo interactivo -->
+        <main class="principal" id="principal">
+
+        
+            <div class="escenario">
+
+                <!-- Papel 1: AzulVerdoso -->
+                <div class="papel" tabindex="0"
+                    style="--cx:50; --cy:45; --w:105; --rot:0deg; --orden:0;">
+                    <img class="imagen_papel"  src="Fotos/Papel_1.png" >
+                </div>
+
+                <!-- Pieza 1: Bibliografia -->
+                <div class="pieza" id="bibliografia" role="button" tabindex="0"
+                    data-tipo="libro"
+                    style="--cx:70; --cy:19; --w:10; --rot:-17deg; --orden:1;">
+                    <img class="pieza_normal"  src="Fotos/Libro_Cerrado.png" >
+                    <img class="pieza_hover" src="Fotos/Libro_C.png" >
+                </div>
+                
+                <!-- Pieza 2: Stalin -->
+                <div class="pieza" id="stalin" role="button" tabindex="0"
+                    data-tipo="borrar"
+                    data-imagen="Fotos/Stalin_Borrado.png"
+                    data-imagen-fondo="Fotos/Stalin_Real.png"
+                    data-info-texto= "
+                        <p> STALIN CON SUS ENEMIGOS </p>
+                        <p> Los hacia borrar de las fotos donde aparecían juntos, borrando todo rastro suyo, como si nunca hubieran existido. </p>
+                        <p> En esta ocasión, el comisario para Asuntos Internos (la policía política de Stalin responsable de los gulags) Nikolai Yezhov desparece de la foto tras ser ejecutado en 1940. </p> 
+                    "
+                    data-instruccion="Arrastra el mouse sobre la imagen para ‘revelar’ la verdad"
+                    style="--cx:14; --cy:28; --w:10; --rot:0deg; --orden:2;">
+                    <img class="pieza_normal"  src="Fotos/Stalin_BN.png" >
+                    <img class="pieza_hover" src="Fotos/Stalin_C.png" >
+                </div>
+
+                <!-- Pieza 3: Hitler -->
+                <div class="pieza" id="hitler" role="button" tabindex="0"
+                    data-tipo="borrar"
+                    data-imagen="Fotos/Hitler_Borrado.png"
+                    data-imagen-fondo="Fotos/Hitler_Original.png"
+                    data-info-texto="
+                        <p> HITLER Y JOSEPH GOEBBELS (1937) </p>
+                        <p> Hitler, en su momento, también hizo que, borrarán a su fiel aliado Joseph Goebbels de la foto. No se sabe la razón, pero se puede ver que borrar a las personas no es exclusivo a los enemigos. </p>
+                    "
+                    data-instruccion="Arrastra el mouse sobre la imagen para ‘revelar’ la verdad"
+                    style="--cx:50; --cy:33; --w:12; --rot:0deg; --orden:3;">
+                    <img class="pieza_normal"  src="Fotos/Hitler_BN.png" >
+                    <img class="pieza_hover" src="Fotos/Hitler_C.png" >
+                </div>
+
+                <!-- Pieza 4: Lincoln -->
+                <div class="pieza" id="lincoln" role="button" tabindex="0"
+                    data-tipo="fotomontaje"
+                    data-instruccion="Haz clic en una pieza y muévela con las flechas de la cámara. Cuando termines, presiona ‘set’"
+                    data-info-texto="
+                        <p> ABRAHAM LINCOLN (1860) </p>
+                        <p> Lo único que pertenece al presidente estadounidense Abraham Lincoln es la cabeza. La imagen es un fotomontaje. </p>
+                        <p> Sobre un retrato del político sureño John Calhoun, se insertó la cabeza de Lincoln. </p>
+                        <p> Se puede también interpretar como un mensaje político de la victoria de Abraham Lincoln sobre el sur secesioncita. </p>
+                    "
+                    style="--cx:85; --cy:33; --w:15; --rot:0deg; --orden:4;">
+                    <img class="pieza_normal"  src="Fotos/Lincoln_BN.png" >
+                    <img class="pieza_hover" src="Fotos/Lincoln_C.png" >
+                </div>
+
+                <!-- Papel 2: Rosado -->
+                <div class="papel" tabindex="0"
+                    style="--cx:50; --cy:55; --w:100; --rot:0deg; --orden:5;">
+                    <img class="imagen_papel"  src="Fotos/Papel_2.png">
+                </div>
+
+                <!-- Papel 3: Verde -->
+                <div class="papel" tabindex="0"
+                    style="--cx:50; --cy:65; --w:100; --rot:0deg; --orden:6;">
+                    <img class="pieza_normal"  src="Fotos/Papel_3.png">
+                </div>
+
+                <!-- Pieza 5: Canada -->
+                <div class="pieza" id="canada" role="button" tabindex="0"
+                    data-tipo="borrar"
+                    data-imagen="Fotos/Canada_Borrado.png"
+                    data-imagen-fondo="Fotos/Canada_Original.png"
+                    data-info-texto="
+                        <p> WILLIAM LYON, PRIMER MINISTRO DE CANADÁ, Y EL REY GEORGE VI (1939) </p>
+                        <p> El primer ministro canadiense William Lyon, hizo borrar al rey George VI. </p>
+                        <p> Al parecer, la foto fue usada en campaña electoral, y lo eliminó para que parecer más cercano al pueblo y menos subdito de la Commonwealth.</p>
+                    "
+                    data-instruccion="Arrastra el mouse sobre la imagen para ‘revelar’ la verdad"
+                    style="--cx:34; --cy:63; --w:14; --rot:0deg; --orden:7;">
+                    <img class="pieza_normal"  src="Fotos/Canada_BN.png" >
+                    <img class="pieza_hover" src="Fotos/Canada_C.png" >
+                </div>
+
+                <!-- Pieza 6: General -->
+                <div class="pieza" id="general" role="button" tabindex="0"
+                    data-tipo="fotomontaje"
+                    data-instruccion="Haz clic en una pieza y muévela con las flechas de la cámara. Cuando termines, presiona ‘set’"
+                    data-info-texto="
+                        <p> EL GENERAL ULYSSES. S. GRANT FRENTE A SUS TROPAS (1864) </p>
+                        <p> La Librería del Congreso de los Estados Unidos descubrió en sus archivos que el retrato del General Grant era en realidad un fotomontaje. </p>
+                        <p> El cuerpo y el caballo eran del General Alexander M. Cook. Sus tropas eran en realidad, presos confederados de la batalla de Fisher Hill, en Virginia. Lo único que le pertenecía era su cabeza. </p>
+                    "
+                    style="--cx:70; --cy:61; --w:25; --rot:0deg; --orden:8;">
+                    <img class="pieza_normal"  src="Fotos/General_BN.png" >
+                    <img class="pieza_hover" src="Fotos/General_C.png" >
+                </div>
+
+                <!-- Papel 4: Craft -->
+                <div class="papel" tabindex="0"
+                    style="--cx:50; --cy:80; --w:130; --rot:0deg; --orden:9;">
+                    <img class="imagen_papel"  src="Fotos/Papel_4.png">
+                </div>
+
+                <!-- Pieza 7: Lenin -->
+                <div class="pieza" id="lenin" role="button" tabindex="0"
+                    data-tipo="borrar"
+                    data-imagen="Fotos/Lenin_Borrado.png"
+                    data-imagen-fondo="Fotos/Lenin_Original.png"
+                    data-info-texto="
+                        <p> En esta imagen se puede ver a Lenin dando un discurso en una tribuna de madera en la que originalmente aparecen también Leon Trotsky y Lev Kamenev, quienes fueron eliminados de la imagen en el stalinismo. </p>
+                        <p> En la Unión Soviética se modificaron muchas fotos para alterar la información que se difundía. </p>
+                    "
+                    data-instruccion="Arrastra el mouse sobre la imagen para ‘revelar’ la verdad"
+                    style="--cx:85; --cy:82; --w:19; --rot:0deg; --orden:10;">
+                    <img class="pieza_normal"  src="Fotos/Lenin_BN.png" >
+                    <img class="pieza_hover" src="Fotos/Lenin_C.png" >
+                </div>
+
+                <!-- Pieza 8: Reitch -->
+                <div class="pieza" id="reitch" role="button" tabindex="0"
+                    data-tipo="distorsion"
+                    data-imagen="Fotos/Reitch_Original.png"
+                    data-imagen-fondo="Fotos/Reitch_Edición.png"
+                    data-info-texto="
+                        <p> LA TOMA DEL REICHSTAG (1945) </p>
+                        <p> Yevgeny Khaldei era fotógrafo en el ejército soviético y para ilustrar la toma del Reichstag por parte del Ejército Rojo, hizo que su tío le enviara, desde Moscú, una bandera y que los soldados posasen con la bandera en le tejado del Reichstag. </p>
+                        <p> Además, añadió humo y oscureció la foto para darle un mayor dramatismo.</p>
+                    "
+                    data-instruccion="Arrastra el mouse hacia la derecha sobre la rueda de estilos para ‘editar’ la imagen"
+                    style="--cx:22; --cy:86; --w:30; --rot:40deg; --orden:11;">
+                    <img class="pieza_normal"  src="Fotos/Reitch_BN.png" >
+                    <img class="pieza_hover" src="Fotos/Reitch_C.png" >
+                </div>
+
+
+                <!-- CÁMARA -->
+                
+                <!-- Las fotos que van en la pantalla (camara_imagen) se ponen en el JavaScript según la pieza que elijan -->
+
+                <div class="camara" id="camara">
+
+                    <img class="marco" src="Fotos/Marco_Camara.png">
+
+
+                    <!-- ÁREA DE TRABAJO -->
+                    <div class="pantalla">
+
+                        <!-- Imagen de fondo -->
+                        <img class="camara_imagen">
+
+                        <!-- Lienzo para borrar -->
+                        <canvas class="lienzo" width="1124" height="931"></canvas>
+
+                        <!-- Imágenes del fotomontaje -->
+                        <div class="montaje"></div>
+
+                        <!-- Resultado final -->
+                        <img class="montaje_resultado">
+
+                        <!-- Información -->
+                        <div class="informacion">
+                            <p class="informacion_texto"></p>
+                        </div>
+
+
+                        <!-- SECCIÓN DISTORSIÓN -->
+                        <div class="distorsion" id="distorsion">
+
+                        <!-- Imagen que queda debajo -->
+                        <img class="distorsion_imagen" src="Fotos/Reitch_Edicion.png" > 
+
+                        <!-- Imagen que se desvanece -->
+                        <img class="distorsion_imagen reitch_original" id="reitch_original" src="Fotos/Reitch_Original.png" draggable="false" >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Perilla -->
+                    <img class="perilla_distorsion" id="perilla_distorsion" src="Fotos/Perilla.png" draggable="false">
+
+
+                    <!-- Flechas -->
+                    <button class="boton_flecha flecha_arriba" type="button" data-dx="0" data-dy="-1"></button>
+                    <button class="boton_flecha flecha_abajo" type="button" data-dx="0" data-dy="1"></button>
+                    <button class="boton_flecha flecha_izquierda" type="button" data-dx="-1" data-dy="0"></button>
+                    <button class="boton_flecha flecha_derecha" type="button" data-dx="1" data-dy="0"></button>
+
+                    <button class="boton_set" type="button"></button>
+
+            
+                    <p class="instruccion"></p>
+
+                    <button class="boton_back" id="boton_back">BACK</button>
+
+                </div>
+
+                <!-- Fuentes -->
+                <div class="libro" id="libro">
+                    <img class="libro_imagen" src="Fotos/Libro_Abierto.png" alt="">
+                    <h1 class="libro_titulo">Bibliografía</h1>
+                    <div class="libro_texto">
+                        <ol class="referencias" aria-label="Bibliografía">
+                        <li>Academia Play (2018). <em>Fotomontajes que pasaron a la Historia.</em><a href="https://academiaplay.net/fotomontajes-pasaron-historia/" target="_blank" rel="noopener">https://academiaplay.net/fotomontajes-pasaron-historia/ </a></li>
+                        <li>Aprendercine. (2018). <em>Efecto Kuleshov: qué es y cómo se usa en cine</em>. Aprendercine.com. <a href="https://aprendercine.com/efecto-kuleshov-montaje-hitchcock/" target="_blank" rel="noopener">https://aprendercine.com/efecto-kuleshov-montaje-hitchcock/</a></li>
+                        <li>Garella, L. (2012). <em>Fotografía, memoria e identidad: El fotomontaje como estrategia política en las vanguardias históricas y en el arte contemporáneo</em> [Ponencia]. V Seminario Internacional Políticas de la Memoria «Arte y memoria. Miradas sobre el pasado reciente», Centro Cultural de la Memoria Haroldo Conti, Buenos Aires, Argentina. <a href="https://www.academia.edu/10484786/el_fotomontaje_como_estrategia_pol%C3%ADtica_en_las_vanguardias_hist%C3%B3ricas_y_en_el_arte_contempor%C3%A1neo" target="_blank" rel="noopener">https://www.academia.edu/10484786/el_fotomontaje_como_estrategia_pol%C3%ADtica_en_las_vanguardias_hist%C3%B3ricas_y_en_el_arte_contempor%C3%A1neo</a></li>
+                        <li>Graphéine. (2022). <em>John Heartfield, photomontage as a political weapon</em>. <a href="https://grapheine.com/en/magazine/john-heartfield-photomontage-as-a-political-weapon/" target="_blank" rel="noopener">https://grapheine.com/en/magazine/john-heartfield-photomontage-as-a-political-weapon/</a></li>
+                        <li>Hobbes, M. (2017). <em>Generation screwed</em>. Highline, HuffPost. <a href="https://highline.huffingtonpost.com/articles/en/poor-millennials/" target="_blank" rel="noopener">https://highline.huffingtonpost.com/articles/en/poor-millennials/</a></li>
+                        <li>Hope, R. (2013). <em>Spielzeugmuseum: One Page Website Award</em>. One Page Love. <a href="https://onepagelove.com/spielzeugmuseum" target="_blank" rel="noopener">https://onepagelove.com/spielzeugmuseum</a></li>
+                        <li>Infogram. (2016). <em>Study asks, how deceptive are deceptive visualizations?</em> Medium. <a href="https://medium.com/@Infogram/study-asks-how-deceptive-are-deceptive-visualizations-8ff52fd81239" target="_blank" rel="noopener">https://medium.com/@Infogram/study-asks-how-deceptive-are-deceptive-visualizations-8ff52fd81239</a></li>
+                        <li>John J. Heartfield. (s. f.). <em>Photomontages of the Nazi years. The AIZ anti-fascist Heartfield collages, AIZ, Willi Münzenberg, 1930</em>. John Heartfield Exhibition. <a href="https://www.johnheartfield.com/John-Heartfield-Exhibition/helmut-herzfeld-john-heartfield-life/famous-political-artist/photomontages-nazi-years" target="_blank" rel="noopener">https://www.johnheartfield.com/John-Heartfield-Exhibition/helmut-herzfeld-john-heartfield-life/famous-political-artist/photomontages-nazi-years</a></li>
+                        <li>Maguire, L. (s. f.). <em>Gen Z broke the marketing funnel, part II: What now?</em> Vogue. <a href="https://www.vogue.com/article/gen-z-broke-the-marketing-funnel-part-ii-what-now" target="_blank" rel="noopener">https://www.vogue.com/article/gen-z-broke-the-marketing-funnel-part-ii-what-now</a></li>
+                        <li>Morris, E. (2009). Thought experiment no. 1 [Entrada de blog]. <em>The New York Times</em>.</li>
+                        <li>Murias, D. (2016). <em>16 fotos manipuladas que pasaron a la historia</em>. Magnet. <a href="https://www.xataka.com/magnet/16-fotos-manipuladas-que-pasaron-a-la-historia" target="_blank" rel="noopener">https://www.xataka.com/magnet/16-fotos-manipuladas-que-pasaron-a-la-historia</a></li>
+                        <li>Oakland Museum of California. (s. f.). <em>Looking &amp; telling: Caption puzzle</em>. Picture This: California Perspectives on American History. <a href="https://picturethis.museumca.org/looking-telling-caption-puzzle" target="_blank" rel="noopener">https://picturethis.museumca.org/looking-telling-caption-puzzle</a></li>
+                        <li>Patagonia. (s. f.). <em>The dam truth: All dams are dirty</em>. Blue Heart of Europe. <a href="https://blueheart.patagonia.com/truth/" target="_blank" rel="noopener">https://blueheart.patagonia.com/truth/</a></li>
+                        </ol>
+                    </div>
+
+                    <button class="boton_back2" id="boton_back2">BACK</button>
+
+                </div>
+
+
+            </div>
+
+        </main>
+
+        <script src="script.js"></script>
+
+    </body>
+
+</html>

@@ -1,0 +1,895 @@
+/* Cargar el archivo de la tipografía */
+
+@font-face {
+  font-family: 'MiTipografia';
+  src: url('Font/MoreSugar-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* VARIABLES */
+
+:root {
+  --verde: #004b2a;
+  --rosa: #e695ff;
+
+  /* Cuánto sobresale la imagen de fondo de la pantalla */
+  /*  --exceso-x: sobresale por la DERECHA */
+  /*  --exceso-y: sobresale por arriba y por abajo */
+  --exceso-x: 20vw;
+  --exceso-y: 10vh;
+
+  /* Tiempo de las animaciones */
+  --duracion: 1.2s;
+}
+
+/* Quitar los márgenes */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Quitar el scroll de toda la página */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--verde);
+}
+
+body {
+  font-family: 'MiTipografia', sans-serif;
+}
+
+
+/* Pantalla de Introduccion */
+
+.introduccion {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.intro_imagen {
+  background: url("Fotos/Intro.png") center / cover no-repeat;
+  position: absolute;
+  top: calc(var(--exceso-y) / -2);
+  left: 0;
+  width: calc(100vw + var(--exceso-x));
+  height: calc(100vh + var(--exceso-y));
+  height: calc(100dvh + var(--exceso-y));
+  z-index: 0;
+  transition: transform var(--duracion) cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.intro_texto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  text-align: center;
+  padding: 2rem;
+  transition: transform var(--duracion) cubic-bezier(0.77, 0, 0.18, 1);
+}
+
+.tipo {
+  color: var(--verde);
+  margin: 10px 0 10px 0;
+  font-size: clamp(2rem, 3vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.nombre {
+  color: var(--verde);
+  margin: 50px 0 50px 0;
+  font-size: clamp(5rem, 7vw, 10rem);
+  line-height: 1.5;
+  text-transform: uppercase;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  display: inline-block;
+  animation: temblar 0.4s infinite;
+  animation-delay: var(--retraso);
+  animation: temblar 0.4s infinite;
+
+}
+
+@keyframes temblar {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  20% {
+    transform: translate(1px, -2px) rotate(0.4deg);
+  }
+
+  40% {
+    transform: translate(-2px, 1px) rotate(-0.4deg);
+  }
+
+  60% {
+    transform: translate(2px, 2px) rotate(0.2deg);
+  }
+
+  80% {
+    transform: translate(-1px, -1px) rotate(-0.2deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+
+.accion {
+  color: var(--verde);
+  margin: 10px 0 10px 0;
+  font-size: clamp(2rem, 3vw, 5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+
+/* Borde visible al navegar con teclado */
+.introduccion:focus-visible {
+  outline: 4px solid var(--rosa);
+  outline-offset: -8px;
+}
+
+/* JavaScript agrega esta clase al hacer clic. Por ahora la introducción simplemente se desliza a la izquierda. */
+.introduccion.abierta .intro_imagen {
+  transform: translateX(-100%);
+}
+
+.introduccion.abierta .intro_texto {
+  transform: translateX(-150%);
+}
+
+/* Mientras se abre, ya no recibe más clics */
+.introduccion.abierta {
+  pointer-events: none;
+}
+
+/* Pantalla principal - Museo */
+
+/* ---------- PANTALLA PRINCIPAL (debajo) ---------- */
+
+.principal {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--verde);
+}
+
+
+.escenario {
+  --ancho: 1850;
+  --alto: 1319;
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, calc(100vh * var(--ancho) / var(--alto)));
+  aspect-ratio: var(--ancho) / var(--alto);
+  transform: translate(-50%, -50%);
+  background: url("Fotos/Fondo.png") center / 100% 100% no-repeat;
+}
+
+/* PIEZAS */
+/* Cada pieza recibe sus datos desde el HTML: */
+/* --cx, --cy  = centro de la pieza,posición respecto a la pantalla */
+/* --w         = tamaño */
+/* --rot       = rotación */
+/* --orden     = posicion en las capas (entre menor más atrás) */
+
+.pieza {
+  --ease-back: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  --espera: 0.5s;
+  --escalon: 0.12s;
+
+  position: absolute;
+  left: calc(var(--cx) * 1%);
+  top: calc(var(--cy) * 1%);
+  width: calc(var(--w) * 1%);
+  transform: translate(-50%, -50%) rotate(var(--rot));
+}
+
+/* Entrada despues de dar 'click' */
+.museo-abierto .pieza {
+  --ease-back: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  --espera: 0.5s;
+  --escalon: 0.12s;
+
+  animation: pieza-entra 0.9s var(--ease-back) both;
+  animation-delay: calc(var(--espera) + var(--orden) * var(--escalon));
+}
+
+@keyframes pieza-entra {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(15%) scale(0.6) rotate(var(--rot));
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0) scale(1) rotate(var(--rot));
+  }
+}
+
+/* Hover */
+.pieza img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.15s;
+}
+
+.pieza_hover {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+}
+
+.pieza:hover .pieza_hover,
+.pieza:focus-visible .pieza_hover {
+  opacity: 1;
+  cursor: zoom-in;
+}
+
+.pieza:hover .pieza_normal,
+.pieza:focus-visible .pieza_normal {
+  opacity: 0;
+}
+
+.pieza:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 4px;
+}
+
+/* Orden de las imagenes segun las capas */
+
+.pieza,
+.papel {
+  position: absolute;
+  z-index: var(--orden);
+}
+
+.papel {
+  position: absolute;
+  left: calc(var(--cx) * 1%);
+  top: calc(var(--cy) * 1%);
+  width: calc(var(--w) * 1%);
+  transform: translate(-50%, -50%) rotate(var(--rot));
+}
+
+.papel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.imagen_papel {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+
+/* ELEGIR UNA PIEZA */
+
+/* Mientras hay una pieza elegida, ninguna otra recibe clics ni hover */
+.pieza-elegida .pieza {
+  pointer-events: none;
+}
+
+/* animación de salida */
+.pieza-elegida .pieza:not(.seleccionada) {
+  animation: pieza-sale 0.8s var(--ease-back) both;
+  animation-delay: calc(var(--orden) * 0.05s);
+}
+
+@keyframes pieza-sale {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(0) rotate(var(--rot));
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(120vh) rotate(var(--rot));
+  }
+}
+
+
+/* Aparece la cámara */
+.camara {
+  --ease-pop: cubic-bezier(0.5, 0, 0.25, 1.4);
+  position: absolute;
+  left: 50.5%;
+  top: 48.2%;
+  width: 87.7%;
+  transform: translate(-50%, -50%) scale(0.04);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  visibility: hidden;
+  /* hasta que se elige una pieza (así sus botones no reciben el foco antes) */
+}
+
+.marco {
+  display: block;
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 30;
+  pointer-events: none;
+}
+
+
+/* La pantalla de la cámara (donde va la foto), en % del tamaño de la cámara */
+.pantalla {
+  position: absolute;
+  left: 12%;
+  top: 19%;
+  width: 56%;
+  height: 62%;
+  overflow: hidden;
+  border-radius: 2.5% / 3%;
+}
+
+.camara_imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camara_imagen[src*="Lincoln"] {
+  object-position: center 10%;
+}
+
+.montaje_resultado[src*="Lincoln"] {
+  object-position: center 20%;
+}
+
+.instruccion {
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 2cqw;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+/* Al elegir una pieza la camara crece (scale) y, a mitad de camino, salta al frente (z-index) */
+.pieza-elegida:not(.modo-libro) .camara {
+  visibility: visible;
+  pointer-events: auto;
+  animation:
+    camara-entra 0.9s var(--ease-pop) 0.7s both,
+    camara-al-frente 0.9s steps(1, end) 0.7s both;
+}
+
+@keyframes camara-entra {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.04);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* steps(1, end) hace que el z-index cambie de golpe, no poco a poco */
+@keyframes camara-al-frente {
+  0% {
+    z-index: -1;
+  }
+
+  40% {
+    z-index: 50;
+  }
+
+  100% {
+    z-index: 50;
+  }
+}
+
+
+/* INTERACCIÓN 1: Eliminación */
+
+/* El lienzo está encima de la imagen y solo se ve en las piezas de tipo 'borrar' */
+
+.lienzo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 2;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.6s;
+}
+
+.pantalla.modo-borrar .lienzo {
+  display: block;
+}
+
+/* Cuando ya se borró suficiente, lo que queda se desvanece */
+.lienzo.desvanecido {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Información de la imágen y su manipulación */
+.informacion {
+  position: absolute;
+  inset: 0;
+  padding: 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-justify: center;
+  gap: 3%;
+  background: var(--verde);
+  color: var(--rosa);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+
+.camara.con-informacion .informacion {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.informacion_texto {
+  font-family: 'MiTipografia', sans-serif;
+  font-size: 1.9cqw;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.informacion_texto p {
+  margin: 0 0 1.2em 0;
+}
+
+.informacion_texto p:last-child {
+  margin-bottom: 0;
+}
+
+/* Botón 'set' en la cámara */
+.boton_set {
+  position: absolute;
+  left: 85%;
+  top: 66%;
+  width: 7%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  z-index: 50;
+}
+
+/* Cuando la interacción está completa, el botón titila para invitar a presionarlo */
+.camara.completada .boton_set,
+.camara.listo .boton_set,
+.camara.distorsion-lista .boton_set {
+  cursor: pointer;
+  animation: set-pulso 1.2s ease-out infinite;
+}
+
+@keyframes set-pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgba(230, 149, 255, 0.9);
+  }
+
+  100% {
+    box-shadow: 0 0 0 2.2cqw rgba(230, 149, 255, 0);
+  }
+}
+
+.boton_set:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 4px;
+}
+
+/* Si la pieza no tiene texto de instrucción, no se muestra nada */
+.instruccion:empty {
+  display: none;
+}
+
+
+
+/* INTERACCIÓN 2: Fotomontaje */
+
+/* Capa donde viven las piezas que se mueven. Solo existe en las piezas de tipo 'fotomontaje'.
+   La capa no recibe clics (si no, taparía el lienzo del borrado); solo las piezas los reciben. */
+.montaje {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+
+.pantalla.modo-montaje .montaje {
+  display: block;
+}
+
+/* Al dar 'set', las piezas se desvanecen */
+.montaje.oculto {
+  opacity: 0;
+}
+
+/* Imagen del fotomontaje terminado: invisible hasta dar 'set' */
+.montaje_resultado {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 0.6s;
+}
+
+.pantalla.modo-montaje .montaje_resultado {
+  display: block;
+}
+
+.montaje_resultado.visible {
+  opacity: 1;
+}
+
+.montaje_pieza {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: auto;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.montaje_pieza.activa {
+  outline: 3px solid var(--rosa);
+}
+
+/* Cuando aparece la información, ocultar la imagen del resultado */
+.camara.con-informacion .montaje_resultado {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Botones de las flechas para mover las partes del fotomontaje */
+.boton_flecha {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 20%;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boton_flecha:focus-visible {
+  outline: 3px solid var(--rosa);
+  outline-offset: 2px;
+}
+
+.flecha_arriba {
+  left: 85%;
+  top: 59%;
+  width: 7.6%;
+  height: 5.6%;
+}
+
+.flecha_abajo {
+  left: 85%;
+  top: 73%;
+  width: 7.6%;
+  height: 5.6%;
+}
+
+.flecha_izquierda {
+  left: 80%;
+  top: 66%;
+  width: 3.6%;
+  height: 11.5%;
+}
+
+.flecha_derecha {
+  left: 90%;
+  top: 67%;
+  width: 3.6%;
+  height: 11.5%;
+}
+
+
+/* INTERACCIÓN 3: DISTORSIÓN */
+
+.distorsion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.camara.modo-distorsion .distorsion {
+  display: block;
+}
+
+
+/* Imágenes superpuestas */
+.distorsion_imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.reitch_original {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Perilla */
+.perilla_distorsion {
+  position: absolute;
+  top: 17.5%;
+  left: 76.9%;
+  width: 14.4%;
+  height: 19.4%;
+  z-index: 40;
+  cursor: grab;
+  transform-origin: center;
+  user-select: none;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.perilla_distorsion:active {
+  cursor: grabbing;
+}
+
+/* Ocultar distorsión cuando aparece la información */
+.camara.con-informacion .distorsion {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.camara.con-informacion .instruccion {
+    display: none;
+}
+
+/* Bibliografía */
+
+.libro {
+  --ease-pop: cubic-bezier(0.5, 0, 0.25, 1.4);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 80%;
+  transform: translate(-50%, -50%) scale(0.04);
+  opacity: 0;
+  z-index: -1;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.libro_imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.libro_titulo{
+  --fuente-libro: 5cqw;
+  position: absolute;
+  top: 12%;
+  left: 13%;
+  overflow: hidden;
+  font-family: 'MiTipografia', serif;
+  font-size: var(--fuente-libro);
+  line-height: 1.35;
+  color: var(--rosa);
+}
+
+/* Las fuentes citadas en APA divididas en 2 columnas */
+/* top/bottom/left/right = márgenes dentro del libro */
+/* column-gap = espacio entre las columnas */
+/* --fuente-libro = tamaño de la letra (si se sale de las páginas, bájalo un poco). */
+
+.libro_texto {
+  --fuente-libro: 0.95cqw;
+  position: absolute;
+  top: 25%;
+  bottom: 12%;
+  left: 13%;
+  right: 13%;
+  columns: 2;
+  column-gap: 5%;
+  overflow: hidden;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: var(--fuente-libro);
+  line-height: 1.35;
+  color: var(--verde);
+}
+
+/* sangría francesa (la primera línea sale, el resto entra) */
+.referencias {
+  list-style: none;
+}
+
+.referencias li {
+  padding-left: 2em;
+  text-indent: -2em;
+  margin-bottom: 0.9em;
+  break-inside: avoid;
+  /* una referencia no se parte entre columnas */
+  overflow-wrap: anywhere;
+  /* los enlaces largos se cortan en vez de salirse */
+}
+
+.referencias a {
+  color: inherit;
+}
+
+/* Al elegir la Bibliografía: se oculta la cámara y el libro crece igual que ella */
+.modo-libro .camara {
+  display: none;
+}
+
+.pieza-elegida.modo-libro .libro {
+  visibility: visible;
+  pointer-events: auto;
+  animation:
+    camara-entra 0.9s var(--ease-pop) 0.7s both,
+    camara-al-frente 0.9s steps(1, end) 0.7s both;
+}
+
+
+/* BOTÓN BACK */
+
+.boton_back {
+  position: absolute;
+  left: 96%;
+  top: 95%;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  font-family: 'MiTipografia', sans-serif;
+  font-size: 5cqw;
+  color: var(--rosa);
+  cursor: pointer;
+  z-index: 40;
+  display: none;
+}
+
+.boton_back2 {
+  position: absolute;
+  left: 102%;
+  top: 100%;
+  transform: translate(-50%, -50%);
+  border: none;
+  background: transparent;
+  font-family: 'MiTipografia', sans-serif;
+  font-size: 5cqw;
+  color: var(--rosa);
+  cursor: pointer;
+  z-index: 40;
+  display: none;
+}
+
+/* Solo aparece cuando se muestra la información */
+.camara.con-informacion .boton_back,
+body.modo-libro .libro .boton_back2 {
+  display: block;
+}
+
+.boton_back:hover,
+.boton_back2:hover {
+  color: var(--verde);
+}
+
+/* REGRESO DE LA CÁMARA */
+.pieza-elegida.volviendo .camara {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 50;
+  animation: camara-sale 0.9s ease-in both;
+}
+
+@keyframes camara-sale {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.04);
+  }
+}
+
+/* REGRESO DE LAS PIEZAS */
+.pieza-elegida.volviendo .pieza:not(.seleccionada) {
+  animation: pieza-vuelve 0.9s ease-out both;
+}
+
+@keyframes pieza-vuelve {
+  from {
+    transform: translate(-50%, -50%) translateY(120vh) rotate(var(--rot));
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(var(--rot));
+  }
+}
+
+/* BIBLIOGRAFÍA: ANIMACIÓN DE REGRESO */
+body.pieza-elegida.volviendo.modo-libro .libro {
+  visibility: visible;
+  pointer-events: none;
+  z-index: 50;
+  animation: libro-sale 0.9s ease-in both;
+}
+
+@keyframes libro-sale {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.04);
+  }
+}
+
+/* EVITAR UNA SEGUNDA APARICIÓN DE LAS PIEZAS */
+.pieza-elegida.volviendo .pieza {
+  animation-fill-mode: forwards;
+}
+
+.museo-abierto:not(.pieza-elegida) .pieza {
+  animation: none;
+}
